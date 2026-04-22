@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock and Blues Radio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=5apPgC1pdnr3V4_HDeeToGLQehW3UeOXmP5nebLbb34ov6f7w2m0XB8X_p5LDhyxzRlpp4Ac1JiA6PwtvcBJ6hkRzt727PVMy6UGNNkyFDsEiu43WyRBdSpfui0zlJ_ApABbmL_U0G14HuVgL2-iw2z46p8M9gNiwG3_GLH9USjIOcA5HnCpdCJdlhj8kOBw" charset="UTF-8"></script><style>
+    :root { --accent: #002fff; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { 
+      font-family:'Oswald',sans-serif; 
+      color:white; 
+      background:#000; 
+      overflow-x:hidden; 
+      transition:all 0.8s ease; 
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Capa de fondo dedicada - optimizada para móvil y desktop */
+    #background-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+      will-change: background-image, opacity;
+    }
+
+    #background-layer.fade {
+      opacity: 0;
+    }
+
+    /* Ajuste específico para móviles */
+    @media (max-width: 950px) {
+      #background-layer {
+        background-image: url('backgrounds/background2_v2.jpg') !important;
+        background-position: center 40%;
+        background-size: cover;
+      }
+    }
+
+    /* En desktop: fondo negro sólido (sin skin) en secciones que no son Home */
+    @media (min-width: 951px) {
+      body:not(.section-home) #background-layer {
+        background-image: none !important;
+      }
+    }
+
+    #home { 
+      background-image: none !important;
+    }
+
+    nav {
+      --nav-height: 90px;
+      position:fixed;
+      top:0; left:0; right:0;
+      height:var(--nav-height);
+      background:transparent;
+      z-index:1000;
+      padding:15px 20px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+      transition: transform 0.4s ease;
+    }
+    body.scroll-programacion nav { transform: translateY(-100%); }
+
+    /* ====================== DESKTOP ====================== */
+    @media (min-width: 951px) {
+      .nav-desktop { display: flex; align-items: center; gap: 14px; font-size: 19px; font-weight: 600; }
+      .nav-desktop a { color: white; text-decoration: none; transition: 0.4s; }
+      .nav-desktop a:hover, .nav-desktop a.active { color: var(--accent); text-shadow: 0 0 30px var(--accent); }
+      .nav-desktop .separator { color: rgba(255,255,255,0.6); font-weight: 300; }
+      .theme-selector { position: absolute; right: 30px; top: 20px; padding: 10px 16px; background: #000; color: white;
+        border: 2px solid var(--accent); border-radius: 12px; font-size: 16px; cursor: pointer; }
+    }
+
+    /* ====================== MÓVIL ====================== */
+    @media (max-width: 950px) {
+      nav {
+        --nav-height: 178px;
+        height:var(--nav-height);
+        padding: 16px 20px;
+        flex-direction: column;
+        justify-content: center;
+      }  
+
+      .player-fixed { 
+        left: 50% !important; top: var(--nav-height) !important; width: calc(100vw - 40px) !important; max-width: 380px; min-width: 300px;
+        height: 190px !important;
+        transform: translateX(-50%); border-radius: 28px !important; padding: 18px 20px !important;
+        flex-direction: row !important; align-items: center; justify-content: flex-start !important; gap: 18px !important; 
+        background: rgba(15,15,15,0.97); box-shadow: 0 15px 40px rgba(0,0,0,0.9); z-index: 999; 
+      }  
+      .player-fixed iframe { width: calc(100% - 113px) !important; height: 150px !important; border-radius: 10px !important; flex-shrink: 0; }
+
+      .content { margin-left:0 !important; padding-top: calc(var(--nav-height) + 430px) !important; padding-left:18px; padding-right:18px; }  
+      #home { padding-top: calc(var(--nav-height) + 430px) !important; }  
+
+      #programacion .programacion-container {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr 1fr !important;
+        gap: 14px !important;
+      }
+
+      #programacion .card {
+        width: 100% !important;
+        height: 100% !important;
+        aspect-ratio: 1 / 1.67 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        padding: 16px !important;
+        border: 5px solid var(--accent) !important;
+        border-radius: 20px !important;
+        background: #000;
+      }
+
+      #programacion .card-img {
+        width: 100% !important;
+        aspect-ratio: 1 / 1 !important;
+        object-fit: cover !important;
+        border-radius: 15px !important;
+        margin-bottom: 12px !important;
+      }
+
+      #programacion .producciones-card {
+        grid-column: 1 / -1 !important;
+        display: grid !important;
+        grid-template-columns: 1fr 2fr !important;
+        gap: 16px !important;
+        padding: 20px !important;
+        margin-top: 30px !important;
+        border: 5px solid var(--accent) !important;
+        border-radius: 20px !important;
+        background: #000 !important;
+        align-items: center;
+        height: 300px !important;
+      }
+
+      #programacion .producciones-card img {
+        width: 100% !important;
+        aspect-ratio: 1 / 1 !important;
+        object-fit: cover !important;
+        border-radius: 15px !important;
+      }
+
+      .nav-mobile a.active { color: var(--accent) !important; text-shadow: 0 0 25px var(--accent); font-weight: 700; }
+      .nav-line1 a, .nav-line2 a { font-size: 15px !important; font-weight: 600; color: white; text-decoration: none; }
+      .nav-line1 { display: flex; gap: 24px; justify-content: center; width: 100%; margin-bottom: 14px; }
+      .nav-line2 { display: flex; gap: 24px; justify-content: center; width: 100%; margin-bottom: 18px; }
+      .nav-line3 { display: flex; justify-content: center; width: 100%; }
+      .theme-selector { padding: 12px 20px; border: 2px solid var(--accent); border-radius: 12px; background:#000 !important; color:white !important; width:88%; max-width:360px; }
+      #redes i, #apoyanos p, #celu p, #redes img, #apoyanos img, #celu img { transform: scale(0.7) !important; transform-origin: center; }
+      #redes i { font-size: 56px !important; }
+      #apoyanos p, #celu p { font-size: 21px !important; }
+      #redes span { font-size: 19px !important; }  
+      .vinyl-small { width: 95px !important; height: 95px !important; flex-shrink: 0; }
+      .vinyl-center { width: 35px !important; height: 35px !important; border-width: 3px !important; }
+
+      #celu .store-badges,
+      #apoyanos .donation-badges { gap: 25px !important; }
+      #apoyanos p,
+      #celu p {
+        margin-bottom: 49px !important;
+      }
+    }
+
+    /* ====================== ESTILOS COMUNES ====================== */
+    .vinyl-small { width:190px; height:190px; position:relative; }
+    .vinyl-small .vinyl { width:100%; height:100%; border-radius:50%; animation:girar 20s linear infinite;
+      background:radial-gradient(circle at center,#111 0%,#000 30%,#222 32%,#000 35%,#111 70%,#000 100%),
+                 conic-gradient(from 0deg,#333 0deg,#000 10deg,#333 20deg,#000 30deg,#222 40deg,#000 50deg,#333 60deg,#000 70deg,#222 80deg,#000 90deg,#333 100deg,#000 110deg,#222 120deg,#000 130deg,#333 140deg,#000 150deg,#222 160deg,#000 170deg,#333 180deg,#000 190deg,#222 200deg,#000 210deg,#333 220deg,#000 230deg,#222 240deg,#000 250deg,#333 260deg,#000 270deg,#222 280deg,#000 290deg,#333 300deg,#000 310deg,#222 320deg,#000 330deg,#333 340deg,#000 350deg,#222 360deg);
+      box-shadow:0 0 80px var(--accent); }
+    @keyframes girar { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    .vinyl-center { position:absolute; top:50%; left:50%; width:70px; height:70px;
+      background:linear-gradient(135deg,#222,#000); border-radius:50%; transform:translate(-50%,-50%);
+      overflow:hidden; border:6px solid #000; z-index:3; }
+    .vinyl-center img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+    .player-fixed { position:fixed; left:15px; top:90px; bottom:20px; width:340px;
+      background:rgba(15,15,15,0.97); border:5px solid var(--accent); border-radius:32px; padding:26px; z-index:999;
+      display:flex; flex-direction:column; align-items:center; gap:20px;
+      box-shadow:0 0 60px var(--accent); backdrop-filter:blur(12px); }
+    .content { margin-left:380px; padding:100px 40px 120px; min-height:100vh; display:none; }
+    .content.active { display:block; }
+    .title { font-family:'Bebas Neue',cursive; font-size:72px; text-align:center; margin-bottom:60px;
+      background:linear-gradient(90deg,var(--accent),#ffffff); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    .programacion-container { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; max-width:1400px; margin:0 auto; }
+    .producciones-card { grid-column:1/4; display:grid; grid-template-columns:1fr 2fr; gap:30px; align-items:center;
+      padding:30px; border:5px solid var(--accent); border-radius:20px; background:#000; }
+    .producciones-card img { width:100%; height:auto; border-radius:15px; object-fit:contain; }
+    .card { border:5px solid var(--accent); background:#000; border-radius:20px; padding:20px; transition:all 0.5s; text-align:center; }
+    .card:hover { transform:translateY(-15px); box-shadow:0 30px 80px var(--accent); }
+    .card-img { width:100%; border-radius:15px; margin-bottom:15px; }
+    .card h3 { color:var(--accent); font-family:'Bebas Neue',cursive; font-size:28px; margin:15px 0; }
+    .redes { display:flex; justify-content:center; gap:80px; flex-wrap:wrap; margin-top:50px; }
+    .redes a { color:var(--accent); text-decoration:none; font-size:24px; text-align:center; transition:0.4s; }
+    .redes a:hover { transform:scale(1.2); }
+    .redes i { font-size:70px; display:block; margin-bottom:15px; }    
+
+    @media (max-width: 950px) {
+      #programacion.content,
+      #redes.content,
+      #apoyanos.content,
+      #celu.content {
+        padding-top: calc(110px + 15px) !important;
+      }
+    }
+
+    /* Visibilidad del slogan */
+    .slogan-desktop { display: none; }
+    .slogan-mobile { display: none; }
+
+    @media (min-width: 951px) {
+      .slogan-desktop { display: block; }
+    }
+    @media (max-width: 950px) {
+      .slogan-mobile { display: block; }
+    }
+  </style>
+</head>
+<body class="section-home">
+
+  <!-- Capa de fondo que cambia según la skin -->
+  <div id="background-layer"></div>
+
+  <div class="player-fixed">
+    <div class="vinyl-small">
+      <div class="vinyl"><div class="vinyl-center"><img src="https://i.imgur.com/6BneUbC.jpeg" alt="Logo"></div></div>
+    </div>
+
+    <iframe src="https://radio.wiz.com.ar/public/rock_and_blues/embed" frameborder="0" allowtransparency="true" style="width: 100%; min-height: 150px; height: 150px; border: 0;"></iframe>
+
+    <!-- Slogan desktop -->
+    <div class="slogan-desktop" style="position:absolute; bottom:26px; left:26px; right:26px; pointer-events:none;">
+      <div style="text-align:left; font-family:'Oswald',sans-serif; font-weight:500; font-size:20px; letter-spacing:0.5px;">No tenemos Slogan.</div>
+      <div style="text-align:right; font-family:'Oswald',sans-serif; font-weight:500; font-size:24px; letter-spacing:1px; margin-top:6px;">Tenemos música.</div>
+    </div>
+
+    <!-- Slogan móvil -->
+    <div class="slogan-mobile" style="position:absolute; bottom:18px; left:20px; right:20px; text-align:center; font-family:'Oswald',sans-serif; font-weight:500; font-size:17px; letter-spacing:0.8px; opacity:0.95; pointer-events:none;">
+      No tenemos Slogan. Tenemos música.
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-desktop" style="display: none;">
+      <a class="active" data-section="home">Home</a><span class="separator">|</span>
+      <a data-section="programacion">Programación</a><span class="separator">|</span>
+      <a href="https://rocknbluesradio.blogspot.com" target="_blank">Blog</a><span class="separator">|</span>
+      <a data-section="redes">Redes</a><span class="separator">|</span>
+      <a data-section="apoyanos">Apóyanos</a><span class="separator">|</span>
+      <a data-section="celu">Desde el celu</a>
+    </div>
+
+    <div class="nav-mobile" style="display: block;">
+      <div class="nav-line1">
+        <a class="active" data-section="home">Home</a>
+        <a data-section="programacion">Programación</a>
+        <a href="https://rocknbluesradio.blogspot.com" target="_blank">Blog</a>
+      </div>
+      <div class="nav-line2">
+        <a data-section="redes">Redes</a>
+        <a data-section="apoyanos">Apóyanos</a>
+        <a data-section="celu">Desde el celu</a>
+      </div>
+      <div class="nav-line3">
+        <select class="theme-selector" id="themeSelect">
+          <option value="#e6e1e1">Stevie Ray Vaughan</option>
+          <option value="#a5abb2">The Beatles</option>
+          <option value="#f89f1a">The Black Crowes</option>
+          <option value="#bf40bf">Jimi Hendrix</option>
+          <option value="#00ffff">Hermética</option>
+          <option value="#FFFFFF">Metallica</option>
+          <option value="#700100">Elvis</option>
+          <option value="#ff0000">AC/DC</option>
+          <option value="#c72222">The Rolling Stones</option>
+          <option value="#00ff00">Green Day</option>
+          <option value="#ffff00">Nirvana</option>
+          <option value="#ff6200">Kiss</option>
+          <option value="#9400d3">Ozzy</option>
+          <option value="#00ff88">Spinetta</option>
+          <option value="#d60602">Charly Garcia</option>
+          <option value="#fff200">Soda Stereo</option>
+          <option value="#fc0000">RHCP</option>
+          <option value="#5c0b0b">Slash</option>
+          <option value="#C0C0C0">Iron Maiden</option>
+          <option value="#cd8966">Yungblud</option>
+          <option value="#ffd700">Guns N' Roses</option>
+          <option value="#ff00ff">Pink Floyd</option>
+          <option value="#ae31e8">David Bowie</option>
+          <option value="#8b0102">Maneskin</option>
+          <option value="judas-priest">Judas Priest</option>
+        </select>
+      </div>
+    </div>
+
+    <select class="theme-selector" id="themeSelectDesktop">
+      <option value="#e6e1e1">Stevie Ray Vaughan</option>
+      <option value="#a5abb2">The Beatles</option>
+      <option value="#f89f1a">The Black Crowes</option>
+      <option value="#bf40bf">Jimi Hendrix</option>
+      <option value="#00ffff">Hermética</option>
+      <option value="#FFFFFF">Metallica</option>
+      <option value="#700100">Elvis</option>
+      <option value="#ff0000">AC/DC</option>
+      <option value="#c72222">The Rolling Stones</option>
+      <option value="#00ff00">Green Day</option>
+      <option value="#ffff00">Nirvana</option>
+      <option value="#ff6200">Kiss</option>
+      <option value="#9400d3">Ozzy</option>
+      <option value="#00ff88">Spinetta</option>
+      <option value="#d60602">Charly Garcia</option>
+      <option value="#fff200">Soda Stereo</option>
+      <option value="#fc0000">RHCP</option>
+      <option value="#5c0b0b">Slash</option>
+      <option value="#C0C0C0">Iron Maiden</option>
+      <option value="#cd8966">Yungblud</option>
+      <option value="#ffd700">Guns N' Roses</option>
+      <option value="#ff00ff">Pink Floyd</option>
+      <option value="#ae31e8">David Bowie</option>
+      <option value="#8b0102">Maneskin</option>
+      <option value="judas-priest">Judas Priest</option>
+    </select>
+  </nav>
+
+  <div id="home" class="content active"><h1 class="title"></h1></div>
+
+  <div id="programacion" class="content">
+    <h1 class="title"></h1>
+    <div class="programacion-container">
+      <div class="card"><img src="ccq.jpg" alt="#CCQ" class="card-img"><div class="card-content"><h3>#CCQ</h3><p>Sábados 18 a 21 hs.<br>ccq@rockandblues.com.ar</p></div></div>
+      <div class="card"><img src="especiales.rnb.jpg" alt="Especiales" class="card-img"><div class="card-content"><h3>Especiales Rock And Blues</h3><p>Primer domingo del mes<br>22:00 - 00:00<br>especiales@rockandblues.com.ar</p></div></div>
+      <div class="card"><img src="rnb.enconcierto.jpg" alt="En Concierto" class="card-img"><div class="card-content"><h3>Rock And Blues En Concierto</h3><p>Último miercoles del mes.<br>22:00 - 00:00<br>enconcierto@rockandblues.com.ar</p></div></div>
+      <div class="card"><img src="wip.jpg" alt="Work In Progress" class="card-img"><div class="card-content"><h3>Work In Progress</h3><p>Jueves 22 a 00 hs.<br>wip@rockandblues.com.ar</p></div></div>
+      <div class="card"><img src="dg.jpg" alt="D-Generaciones" class="card-img"><div class="card-content"><h3>D-Generaciones</h3><p>Martes 22 a 00 hs.<br>dg@rockandblues.com.ar</p></div></div>
+      <div class="card"><img src="ol.jpg" alt="Otro Lunes" class="card-img"><div class="card-content"><h3>Otro Lunes Reloaded</h3><p>Lunes 22 a 00 hs.<br>ol@rockandblues.com.ar</p></div></div>
+      
+      <div class="card producciones-card">
+        <img src="RNB.producciones.jpg" alt="RNB Producciones" class="card-img">
+        <div class="card-content">
+          <h3>RNB PRODUCCIONES</h3>
+          <p>Si tenés una banda y querés sonar en la radio, si tenés un proyecto radial y buscás espacio o necesitás publicidad,
+          escribinos a <strong>rnbproducciones@rockandblues.com.ar</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="redes" class="content">
+    <h1 class="title"></h1>
+    <div class="redes">
+      <a href="https://www.instagram.com/rockandbluesradio" target="_blank"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+      <a href="https://www.youtube.com/shorts/OFPO5BblnTA" target="_blank"><i class="fab fa-facebook"></i><span>Facebook</span></a>
+      <a href="https://www.youtube.com/@RockAndBluesRadio" target="_blank"><i class="fab fa-youtube"></i><span>YouTube</span></a>
+      <a href="https://x.com/RockAndBlus" target="_blank"><i class="fab fa-x-twitter"></i><span>X (Twitter)</span></a>
+    </div>
+  </div>
+
+  <div id="apoyanos" class="content">
+    <h1 class="title"></h1>
+    <p style="font-size:26px;max-width:900px;margin:0 auto 70px;line-height:1.7;text-align:center;">
+      Si te copa lo que hacemos y querés que sigamos rompiéndola 24 hs…
+    </p>
+    <div class="donation-badges" style="display:flex;gap:100px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://cafecito.app/rockandblues" target="_blank"><img src="https://cdn.cafecito.app/imgs/buttons/button_6.png" alt="Cafecito" style="height:75px;"></a>
+      <a href="https://buymeacoffee.com/rockandblues" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height:75px;"></a>
+       <p style="font-size:26px;max-width:900px;margin:0 auto 70px;line-height:1.7;text-align:center;">
+      También podes colaborar con nosotros aca: rockandblues.mp
+    </p>
+    </div>
+  </div>
+
+  <div id="celu" class="content">
+    <h1 class="title"></h1>
+    <p style="font-size:26px;max-width:900px;margin:0 auto 70px;text-align:center;">¡Llevá tu radio a todos lados!</p>
+    <div class="store-badges" style="display:flex;gap:100px;align-items:center;justify-content:center;flex-wrap:wrap;">
+      <a href="https://play.google.com/store/apps/details?id=tunein.player&hl=es_AR" target="_blank"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/es_badge_web_generic.png" alt="Google Play" style="height:90px;"></a>
+      <a href="https://apps.apple.com/app/tunein-radio/id418987775" target="_blank"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/es-ar?size=250x83&releaseDate=20100101" alt="App Store" style="height:70px;"></a>
+    </div>
+  </div>
+
+  <script>
+    // Mapa de temas → imágenes de fondo (coloca las imágenes en la carpeta "backgrounds/")
+    const fondosPorTema = {
+      '#e6e1e1':         'backgrounds/default.jpg',
+      '#e6e1e1':         'backgrounds/vaughan.jpg',
+      '#a5abb2':         'backgrounds/beatles.jpg',
+      '#f89f1a':         'backgrounds/blackcrowes.jpg',
+      '#bf40bf':         'backgrounds/hendrix.jpg',
+      '#00ffff':         'backgrounds/hermetica.jpg',
+      '#FFFFFF':         'backgrounds/metallica.jpg',
+      '#700100':         'backgrounds/elvis.jpg',
+      '#ff0000':         'backgrounds/acdc.jpg',
+      '#c72222':         'backgrounds/rollingstone.jpg',
+      '#00ff00':         'backgrounds/green-day.jpg',
+      '#ffff00':         'backgrounds/nirvana.jpg',
+      '#ff6200':         'backgrounds/kiss.jpg',
+      '#9400d3':         'backgrounds/ozzy.jpg',
+      '#00ff88':         'backgrounds/spinetta.jpg',
+      '#d60602':         'backgrounds/charly-garcia.jpg',
+      '#fc0000':         'backgrounds/rhcp.jpg',
+      '#5c0b0b':         'backgrounds/slash.jpg',
+      '#fff200':         'backgrounds/soda.jpg',
+      '#C0C0C0':         'backgrounds/iron-maiden.jpg',
+      '#cd8966':         'backgrounds/yungblud.jpg',
+      '#ffd700':         'backgrounds/guns-n-roses.jpg',
+      '#ff00ff':         'backgrounds/pink-floyd.jpg',
+      '#ae31e8':         'backgrounds/david-bowie.jpg',
+      '#8b0102':         'backgrounds/maneskin.jpg',
+      'judas-priest':    'backgrounds/judas-priest.jpg'
+    };
+
+    function isDesktop() {
+      return window.innerWidth >= 951;
+    }
+
+    function cambiarFondo(tema) {
+      if (!isDesktop()) return;
+
+      const bgLayer = document.getElementById('background-layer');
+      const imagen = fondosPorTema[tema] || 'backgrounds/default.jpg';
+
+      bgLayer.classList.add('fade');
+      setTimeout(() => {
+        bgLayer.style.backgroundImage = `url('${imagen}')`;
+        bgLayer.classList.remove('fade');
+      }, 400);
+    }
+
+    window.addEventListener('scroll', function() {
+      const programacionActive = document.getElementById('programacion').classList.contains('active');
+      if (programacionActive && window.scrollY > 100) {
+        document.body.classList.add('scroll-programacion');
+      } else {
+        document.body.classList.remove('scroll-programacion');
+      }
+    });
+
+    function updateNav() {
+      const mobile = window.innerWidth <= 950;
+      document.querySelector('.nav-desktop').style.display = mobile ? 'none' : 'flex';
+      document.querySelector('.nav-mobile').style.display = mobile ? 'block' : 'none';
+      document.getElementById('themeSelectDesktop').style.display = mobile ? 'none' : 'block';
+    }
+    updateNav();
+    window.addEventListener('resize', updateNav);
+
+    const saved = localStorage.getItem('rnb-theme') || '#002fff';
+    document.getElementById('themeSelect').value = saved;
+    document.getElementById('themeSelectDesktop').value = saved;
+    cambiarTema(saved);
+    cambiarFondo(saved);
+
+    document.getElementById('themeSelect').addEventListener('change', function() {
+      cambiarTema(this.value);
+      cambiarFondo(this.value);
+      document.getElementById('themeSelectDesktop').value = this.value;
+      localStorage.setItem('rnb-theme', this.value);
+    });
+
+    document.getElementById('themeSelectDesktop').addEventListener('change', function() {
+      cambiarTema(this.value);
+      cambiarFondo(this.value);
+      document.getElementById('themeSelect').value = this.value;
+      localStorage.setItem('rnb-theme', this.value);
+    });
+
+    function cambiarTema(tema) {
+      const pride = 'linear-gradient(90deg,#e50000,#ff8d00,#ffee00,#008121,#004cff,#760088)';
+      const isMobile = window.innerWidth <= 950;
+
+      if (tema === 'judas-priest') {
+        document.querySelectorAll('.player-fixed, .card, .producciones-card').forEach(el => {
+          el.style.setProperty('border', '5px solid transparent', 'important');
+          el.style.setProperty('border-image', pride + ' 5', 'important');
+          el.style.setProperty('border-image-slice', '5', 'important');
+          el.style.borderRadius = el.classList.contains('player-fixed') 
+            ? (isMobile ? '28px' : '32px') 
+            : '20px';
+        });
+
+        document.querySelector('.player-fixed').style.boxShadow = '0 0 60px #e50000, 0 0 90px #ff8d00, 0 0 120px #004cff';
+        document.querySelector('.vinyl').style.boxShadow = '0 0 80px #e50000, 0 0 110px #ff8d00, 0 0 140px #760088';
+
+        document.querySelectorAll('nav a, .title, .card h3, .redes a, .redes a span, .redes i, .producciones-card h3, .producciones-card p strong').forEach(el => {
+          el.style.background = pride;
+          el.style.webkitBackgroundClip = 'text';
+          el.style.backgroundClip = 'text';
+          el.style.color = 'transparent';
+          el.style.textShadow = 'none';
+        });
+
+      } else {
+        document.documentElement.style.setProperty('--accent', tema);
+        document.querySelectorAll('.player-fixed, .card, .producciones-card').forEach(el => {
+          const borderWidth = (isMobile && el.closest('#programacion') && !el.classList.contains('producciones-card')) ? '4px' : '5px';
+          el.style.border = borderWidth + ' solid ' + tema;
+          el.style.borderImage = 'none';
+          el.style.borderRadius = el.classList.contains('player-fixed') 
+            ? (isMobile ? '28px' : '32px') 
+            : '20px';
+        });
+        document.querySelector('.player-fixed').style.boxShadow = '0 0 60px ' + tema;
+        document.querySelector('.vinyl').style.boxShadow = '0 0 80px ' + tema;
+
+        document.querySelectorAll('nav a, .title, .card h3, .redes a, .redes a span, .redes i, .producciones-card h3, .producciones-card p strong').forEach(el => {
+          el.style.background = 'none';
+          el.style.color = '';
+          el.style.textShadow = '';
+        });
+      }
+    }
+
+    // Cambiar clase al body según sección activa (solo para controlar fondo en desktop)
+    document.querySelectorAll('nav a[data-section]').forEach(link => {
+      link.onclick = e => {
+        e.preventDefault();
+        document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('nav a[data-section]').forEach(a => a.classList.remove('active'));
+        document.getElementById(link.dataset.section).classList.add('active');
+        link.classList.add('active');
+
+        // Actualizar clase en body para fondo negro en secciones no-Home (solo desktop)
+        document.body.className = document.body.className.replace(/section-\w+/g, '').trim();
+        document.body.classList.add('section-' + link.dataset.section);
+
+        document.body.classList.remove('scroll-programacion');
+      };
+    });
+
+    // Inicial: Home activa por defecto
+    document.body.classList.add('section-home');
+
+    window.addEventListener('resize', () => {
+      cambiarTema(document.getElementById('themeSelect').value);
+      cambiarFondo(document.getElementById('themeSelect').value);
+    });
+  </script>
+</body>
+</html>
